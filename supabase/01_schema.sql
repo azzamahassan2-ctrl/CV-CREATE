@@ -69,6 +69,7 @@ create or replace function public.protect_role()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
   if new.role is distinct from old.role
+     and auth.uid() is not null
      and not exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin') then
     raise exception 'لا يمكن تغيير الصلاحية إلا بواسطة مشرف';
   end if;
