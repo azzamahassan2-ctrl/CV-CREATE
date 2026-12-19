@@ -1,0 +1,5 @@
+# Cloudflare Pages: موقع ثابت دون خطوة بناء.
+# Framework preset = None، Build command فارغ، Build output directory = .
+name = "cv-create"
+compatibility_date = "2026-12-19"
+pages_build_output_dir = "."

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV CREATE | أنشئ سيرتك الذاتية باحترافية وافحص توافقها مع ATS</title>
+<meta name="description" content="منصة CV CREATE لإنشاء السير الذاتية الاحترافية بقوالب جاهزة، وتحريرها بمعاينة مباشرة، وفحص توافقها مع أنظمة ATS، وتصديرها بصيغة PDF.">
+<meta property="og:title" content="CV CREATE | منصة إنشاء السير الذاتية">
+<meta property="og:description" content="أنشئ سيرة ذاتية احترافية، حسّن محتواها، وافحص توافقها مع أنظمة ATS ثم حمّلها PDF.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#172554">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23172554'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='white' text-anchor='middle'%3ECV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div id="local-banner" class="local-banner" hidden role="status"></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#/" aria-label="CV CREATE - الرئيسية"><span class="logo-mark" aria-hidden="true">CV</span><span class="logo-text">CV <strong>CREATE</strong></span></a>
+    <nav class="main-nav" id="main-nav" aria-label="التنقل الرئيسي">
+      <a href="#/">الرئيسية</a>
+      <a href="#/builder">إنشاء سيرة ذاتية</a>
+      <a href="#/templates">قوالب السيرة الذاتية</a>
+      <a href="#/ats">فحص ATS</a>
+      <a href="#/dashboard" id="nav-dashboard" hidden>لوحتي</a>
+      <a href="#/admin" id="nav-admin" hidden>الإدارة</a>
+    </nav>
+    <div class="header-actions" id="header-actions"></div>
+    <button class="menu-btn" id="menu-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="main-nav">☰</button>
+  </div>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo logo-light" href="#/"><span class="logo-mark" aria-hidden="true">CV</span><span class="logo-text">CV <strong>CREATE</strong></span></a>
+      <p id="footer-about">منصة لإنشاء السير الذاتية الاحترافية وتحريرها وفحص توافقها مع أنظمة تتبع المتقدمين ATS وتصديرها بصيغة PDF.</p>
+    </div>
+    <nav aria-label="روابط المنصة">
+      <h3>المنصة</h3>
+      <a href="#/builder">إنشاء سيرة ذاتية</a>
+      <a href="#/templates">القوالب</a>
+      <a href="#/ats">فحص ATS</a>
+      <a href="#/dashboard">لوحة المستخدم</a>
+    </nav>
+    <nav aria-label="روابط قانونية">
+      <h3>قانوني</h3>
+      <a href="#/privacy">سياسة الخصوصية</a>
+      <a href="#/terms">شروط الاستخدام</a>
+      <a href="#/contact">تواصل معنا</a>
+    </nav>
+    <div>
+      <h3>تابعنا</h3>
+      <div id="social-links" class="social-links"><span class="muted">تُعلن روابط التواصل قريباً.</span></div>
+    </div>
+  </div>
+  <div class="container footer-bottom">© <span id="year"></span> CV CREATE — جميع الحقوق محفوظة.</div>
+</footer>
+<nav class="bottom-nav" id="bottom-nav" aria-label="تنقل سريع">
+  <a href="#/">🏠<span>الرئيسية</span></a>
+  <a href="#/builder">✏️<span>إنشاء</span></a>
+  <a href="#/templates">🎨<span>القوالب</span></a>
+  <a href="#/ats">🎯<span>ATS</span></a>
+  <a href="#/dashboard">👤<span>لوحتي</span></a>
+</nav>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/render.js"></script>
+<script src="assets/js/ats.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
