@@ -71,16 +71,31 @@ function route(){
 }
 
 /* ============ الرئيسية ============ */
+function homeIcon(name){
+  const paths={
+    layout:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/>',
+    pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    spark:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3"/>',
+    file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
+    save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+    arrow:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    check:'<path d="M20 6 9 17l-5-5"/>',
+    scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/>'
+  };
+  return `<svg class="home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[name]||paths.check}</svg>`;
+}
 function pageHome(){
+  const tplCount=activeTemplates().length;
   const features=[
-    ["🎨","قوالب احترافية","اثنان وأربعون قالباً مصمماً بعناية تناسب مجالات ومستويات خبرة مختلفة."],
-    ["✏️","إنشاء سيرة ذاتية بسهولة","محرر تفاعلي بمعاينة مباشرة وحفظ تلقائي، دون خبرة في التصميم."],
-    ["🎯","تحليل توافق ATS","فحص بقواعد واضحة يقيس اكتمال الأقسام والكلمات المفتاحية والنتائج الرقمية."],
-    ["💡","تحسين المحتوى الوظيفي","توصيات عملية لصياغة إنجازاتك بأفعال قوية وأرقام مقنعة."],
-    ["📄","تحميل PDF","تصدير بتنسيق A4 يحافظ على تصميم القالب الذي اخترته."],
-    ["💾","حفظ السير الذاتية","احفظ مشاريعك في حسابك وعد إليها وعدّلها أو انسخها في أي وقت."]
+    ["layout","قوالب احترافية",`${tplCount} قالباً مصمماً بعناية تناسب مجالات ومستويات خبرة مختلفة، مع بحث وتصفية بالتصنيف.`,"bento-wide"],
+    ["pen","إنشاء سيرة ذاتية بسهولة","محرر تفاعلي بمعاينة مباشرة وحفظ تلقائي، دون خبرة في التصميم.",""],
+    ["target","تحليل توافق ATS","فحص بقواعد واضحة يقيس اكتمال الأقسام والكلمات المفتاحية والنتائج الرقمية، ويشرح كل مكوّن.","bento-tall"],
+    ["spark","تحسين المحتوى الوظيفي","توصيات عملية لصياغة إنجازاتك بأفعال قوية وأرقام مقنعة.",""],
+    ["file","تحميل PDF","تصدير بتنسيق A4 يحافظ على تصميم القالب الذي اخترته.",""],
+    ["save","حفظ السير الذاتية","احفظ مشاريعك في حسابك وعد إليها وعدّلها أو انسخها في أي وقت.","bento-wide"]
   ];
-  const steps=[["اختر قالب السيرة الذاتية","من مكتبة القوالب الاثنين والأربعين."],["أدخل بياناتك","الشخصية والمهنية في المحرر."],
+  const steps=[["اختر قالب السيرة الذاتية",`من مكتبة تضم ${tplCount} قالباً.`],["أدخل بياناتك","الشخصية والمهنية في المحرر."],
     ["حسّن سيرتك الذاتية","بمعاينة مباشرة ونسبة اكتمال."],["افحص توافقها مع ATS","واحصل على توصيات واضحة."],["حمّلها PDF","جاهزة للإرسال إلى جهات العمل."]];
   const faqs=[
     ["هل أحتاج حساباً لإنشاء سيرة ذاتية؟","يمكنك البدء في المحرر مباشرة، وإنشاء حساب يتيح حفظ مشاريعك والعودة إليها من لوحتك الشخصية."],
@@ -89,37 +104,73 @@ function pageHome(){
     ["بأي صيغة أصدّر سيرتي؟","بصيغة PDF بتنسيق A4 يحافظ على تصميم القالب والألوان التي اخترتها."],
     ["هل بياناتي آمنة؟","عند ربط المنصة بقاعدة البيانات، تُحمى البيانات بسياسات صلاحيات تجعل كل مستخدم يرى سيره فقط. وفي الوضع المحلي قبل الربط تبقى البيانات في متصفحك ولا تُرسل لأي خادم."]
   ];
+  const marquee=["قوالب مهنية","معاينة مباشرة","فحص ATS مشروح","تصدير PDF A4","حفظ تلقائي","تصنيفات متعددة","محرر عربي RTL"];
   main.innerHTML=`
-  <section class="hero"><div class="container hero-grid">
-    <div>
-      <h1>أنشئ سيرتك الذاتية باحترافية، وافتح أبواب الفرص الوظيفية</h1>
-      <p>أنشئ سيرة ذاتية احترافية تلفت انتباه أصحاب العمل، وحسّن فرصك في اجتياز أنظمة ATS باستخدام أدوات ذكية وسهلة الاستخدام.</p>
+  <section class="hero hero-stage">
+    <div class="hero-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <p class="hero-kicker"><span></span>منصة عربية لصناعة السير الذاتية</p>
+      <h1>أنشئ سيرتك الذاتية <em>باحترافية،</em> وافتح أبواب الفرص الوظيفية</h1>
+      <p class="hero-lead">أنشئ سيرة ذاتية احترافية تلفت انتباه أصحاب العمل، وحسّن فرصك في اجتياز أنظمة ATS باستخدام أدوات ذكية وسهلة الاستخدام.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#/builder">ابدأ إنشاء سيرتك الذاتية</a>
-        <a class="btn btn-outline" href="#/ats">افحص سيرتك الذاتية مجانًا</a>
+        <a class="btn btn-primary btn-cta" href="#/builder"><span>ابدأ إنشاء سيرتك الذاتية</span>${homeIcon("arrow")}</a>
+        <a class="btn btn-outline btn-cta-ghost" href="#/ats">${homeIcon("scan")}<span>افحص سيرتك الذاتية مجانًا</span></a>
       </div>
+      <ul class="hero-proof" aria-label="خصائص المنصة">
+        <li>${homeIcon("check")}<span><strong>${tplCount}</strong> قالباً</span></li>
+        <li>${homeIcon("check")}<span>فحص ATS بقواعد مشروحة</span></li>
+        <li>${homeIcon("check")}<span>تصدير PDF بتنسيق A4</span></li>
+      </ul>
     </div>
-    <div class="hero-preview" aria-hidden="true">${cvHTML(EXAMPLE)}
+    <div class="hero-visual reveal" >
+      <div class="hero-panel" aria-hidden="true"></div>
+      <div class="hero-sheet-back hero-sheet-back-a" aria-hidden="true"></div>
+      <div class="hero-sheet-back hero-sheet-back-b" aria-hidden="true"></div>
+      <div class="hero-preview" aria-hidden="true">${cvHTML(EXAMPLE)}</div>
+      <div class="hero-float hero-float-templates" aria-hidden="true">${homeIcon("layout")}<span><strong>${tplCount} قالباً</strong><small>بحث وتصفية فورية</small></span></div>
+      <div class="hero-float hero-float-ats" aria-hidden="true">${homeIcon("target")}<span><strong>فحص ATS</strong><small>قواعد واضحة ومشروحة</small></span></div>
       <div class="hero-badge">معاينة تصميم <span>• مثال توضيحي</span></div>
     </div>
+  </div>
+  <div class="hero-marquee" aria-hidden="true"><div class="hero-marquee-track">${[...marquee,...marquee].map(x=>`<span>${x}</span><i></i>`).join("")}</div></div>
+  </section>
+  <section class="block home-features"><div class="container">
+    <div class="section-head reveal"><p class="section-kicker">قدرات المنصة</p><h2>مميزات المنصة</h2><p class="sub">كل ما تحتاجه لبناء سيرة ذاتية قوية في مكان واحد، من أول سطر حتى ملف PDF جاهز للإرسال.</p></div>
+    <div class="cards bento-grid">${features.map((f,i)=>`<article class="card bento-card ${f[3]} reveal" style="--reveal-delay:${i*60}ms"><div class="icon" aria-hidden="true">${homeIcon(f[0])}</div><h3>${f[1]}</h3><p>${f[2]}</p><span class="bento-index" aria-hidden="true">0${i+1}</span></article>`).join("")}</div>
   </div></section>
-  <section class="block"><div class="container">
-    <h2>مميزات المنصة</h2><p class="sub">كل ما تحتاجه لبناء سيرة ذاتية قوية في مكان واحد.</p>
-    <div class="cards">${features.map(f=>`<div class="card"><div class="icon" aria-hidden="true">${f[0]}</div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join("")}</div>
+  <section class="block home-steps"><div class="container">
+    <div class="section-head section-head-row reveal"><div><p class="section-kicker">مسار واضح</p><h2>كيف تعمل المنصة؟</h2></div><p class="sub">خمس خطوات من الصفر إلى ملف جاهز للإرسال، دون تشتيت ودون أدوات خارجية.</p></div>
+    <ol class="steps timeline">${steps.map((s,i)=>`<li class="step reveal" style="--reveal-delay:${i*70}ms"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join("")}</ol>
   </div></section>
-  <section class="block" style="background:#fff;border-block:1px solid var(--border)"><div class="container">
-    <h2>كيف تعمل المنصة؟</h2><p class="sub">خمس خطوات من الصفر إلى ملف جاهز للإرسال.</p>
-    <div class="steps">${steps.map((s,i)=>`<div class="step"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("")}</div>
+  <section class="block home-templates"><div class="container">
+    <div class="section-head section-head-row reveal"><div><p class="section-kicker">مكتبة التصاميم</p><h2>معرض القوالب</h2></div><p class="sub">معاينة تصميم لكل قالب — بيانات المثال توضيحية فقط. اختر قالباً وابدأ التحرير فوراً.</p></div>
+    <div class="tpl-grid home-tpl-grid reveal">${templateCards(activeTemplates().slice(0,6))}</div>
+    <p class="home-templates-action"><a class="btn btn-light btn-cta" href="#/templates"><span>عرض كل القوالب (${tplCount})</span>${homeIcon("arrow")}</a></p>
   </div></section>
-  <section class="block"><div class="container">
-    <h2>معرض القوالب</h2><p class="sub">معاينة تصميم لكل قالب — بيانات المثال توضيحية فقط.</p>
-    <div class="tpl-grid">${templateCards(activeTemplates().slice(0,6))}</div>
-    <p style="text-align:center;margin-top:24px"><a class="btn btn-outline" href="#/templates">عرض كل القوالب (${activeTemplates().length})</a></p>
-  </div></section>
-  <section class="block faq" style="padding-top:0"><div class="container" style="max-width:820px">
-    <h2>الأسئلة الشائعة</h2><p class="sub">إجابات سريعة عن المنصة وفحص ATS.</p>
-    ${faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}
+  <section class="home-final-cta"><div class="container"><div class="final-cta-card reveal">
+    <div><p class="section-kicker">ابدأ من حيث أنت</p><h2>سيرتك القادمة تبدأ بسطر واحد</h2><p>أنشئ سيرة جديدة من قالب جاهز، أو افحص سيرتك الحالية أولاً لتعرف ما يحتاج تحسيناً.</p></div>
+    <div class="final-cta-actions">
+      <a class="btn btn-primary btn-cta" href="#/builder"><span>ابدأ إنشاء سيرتك الذاتية</span>${homeIcon("arrow")}</a>
+      <a class="btn btn-outline btn-cta-ghost" href="#/ats"><span>افحص سيرتك الذاتية مجانًا</span></a>
+    </div>
+  </div></div></section>
+  <section class="block faq home-faq"><div class="container faq-grid">
+    <div class="section-head reveal"><p class="section-kicker">قبل أن تبدأ</p><h2>الأسئلة الشائعة</h2><p class="sub">إجابات سريعة عن المنصة وفحص ATS وحدود الدرجة بصراحة.</p></div>
+    <div class="faq-list reveal">${faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}</div>
   </div></section>`;
+  initHomeMotion();
+}
+function initHomeMotion(){
+  const items=[...main.querySelectorAll(".reveal")];
+  if(!items.length)return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window)){
+    items.forEach(el=>el.classList.add("is-visible"));return;
+  }
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");io.unobserve(entry.target);}});
+  },{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  items.forEach(el=>io.observe(el));
 }
 function templateCards(list){
   return (list||activeTemplates()).map(t=>{
